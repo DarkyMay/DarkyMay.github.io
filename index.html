@@ -53,7 +53,7 @@ a:focus-visible {
   border-radius: 2px;
 }
 
-h1, h2, h3, p, figure, ul, ol, dl, dd {
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd {
   margin: 0;
 }
 
@@ -132,26 +132,18 @@ ul, ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 33vw, 23rem);
   align-items: center;
-  gap: clamp(2rem, 7vw, 6rem);
-  padding: clamp(2rem, 6vw, 4.4rem) clamp(0rem, 3vw, 2rem) clamp(2.6rem, 6vw, 4.2rem) 0;
+  gap: clamp(1.65rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 4.75vw, 3.25rem) clamp(0rem, 2vw, 1.5rem) clamp(2rem, 4.75vw, 3.35rem) 0;
   border-bottom: 1px solid var(--border);
 }
 
-.affiliation {
-  color: var(--link);
-  font-size: .84rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-h1, h2, h3, dt {
+h1, h2, h3, h4, dt {
   color: var(--heading);
 }
 
 h1 {
-  margin: .4rem 0 .6rem;
-  font: 700 clamp(3.25rem, 8vw, 6.1rem)/1 var(--serif);
+  margin: 0 0 .6rem;
+  font: 700 clamp(2.85rem, 7vw, 5.15rem)/1.04 var(--serif);
   letter-spacing: -.045em;
 }
 
@@ -164,7 +156,7 @@ h1 span {
 }
 
 .position {
-  margin-block-end: 1.2rem;
+  margin-block-end: .95rem;
   color: var(--heading);
   font-size: 1.06rem;
   line-height: 1.55;
@@ -186,7 +178,7 @@ h1 span {
 .contact-links {
   flex-wrap: wrap;
   gap: .4rem 1.25rem;
-  margin-block-start: 1.25rem;
+  margin-block-start: .95rem;
   font-size: .94rem;
   font-weight: 650;
 }
@@ -292,7 +284,9 @@ h2 {
 }
 
 .research-list > div + div {
-  margin-block-start: .85rem;
+  margin-block-start: .8rem;
+  padding-block-start: .8rem;
+  border-top: 1px solid var(--border);
 }
 
 dt {
@@ -334,36 +328,44 @@ dt {
   border-top: 1px solid var(--border);
 }
 
-.publication-list > li {
+.publication-group {
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr);
   gap: 1rem;
-  padding-block: 1rem;
   border-bottom: 1px solid var(--border);
 }
 
-.publication-list > li:target {
-  background: var(--surface);
-}
-
 .paper-year {
-  padding-top: .14rem;
-  color: var(--muted);
-  font-size: .9rem;
-  font-weight: 650;
+  padding-block-start: 1rem;
+  color: var(--link);
+  font-size: .94rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.publication-list h3 {
+.publication-entries > li {
+  padding: .95rem .75rem .95rem .8rem;
+}
+
+.publication-entries > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.publication-entries > li:target {
+  background: var(--surface);
+  box-shadow: inset 3px 0 var(--link);
+}
+
+.publication-entries h4 {
   font: 700 1.23rem/1.33 var(--serif);
 }
 
-.publication-list h3 a {
+.publication-entries h4 a {
   color: inherit;
   text-decoration-color: #a8b9b4;
 }
 
-.publication-list h3 a:hover {
+.publication-entries h4 a:hover {
   color: var(--link);
   text-decoration-color: currentColor;
 }
@@ -431,7 +433,7 @@ dt {
   }
 
   h1 {
-    font-size: clamp(2.55rem, 8.8vw, 4.5rem);
+    font-size: clamp(2.4rem, 8vw, 3.8rem);
   }
 
   .profile-photo {
@@ -449,9 +451,17 @@ dt {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .publication-list > li {
+  .publication-group {
     grid-template-columns: minmax(0, 1fr);
-    gap: .15rem;
+    gap: .25rem;
+  }
+
+  .paper-year {
+    padding-block-start: .8rem;
+  }
+
+  .publication-entries > li {
+    padding-block: .65rem .85rem;
   }
 }
   </style>
@@ -468,6 +478,7 @@ dt {
         <a href="#student-roster">Students</a>
         <a href="#teaching">Teaching</a>
         <a href="#students">Prospective Students</a>
+        <a href="#service">Service</a>
         <a class="chinese-link" lang="zh-CN" href="https://jwxy.xtu.edu.cn/info/1149/3998.htm">中文主页</a>
       </nav>
     </div>
@@ -476,9 +487,8 @@ dt {
   <main class="container" id="main">
     <section class="profile" aria-labelledby="profile-name">
       <div class="profile-copy">
-        <p class="affiliation">Xiangtan University</p>
         <h1 id="profile-name">Yuan Dai <span lang="zh-CN">戴愿</span></h1>
-        <p class="position">Lecturer and Master’s Supervisor<br>School of Computer Science</p>
+        <p class="position">Lecturer and Master’s Supervisor<br>School of Computer Science, Xiangtan University</p>
         <p class="intro justified-copy">I work on <strong>reliable visual perception for intelligent transportation</strong>. My research asks how vision systems can detect road hazards and infrastructure damage in challenging conditions, assess the reliability of their predictions, and flag uncertain cases for review.</p>
         <ul class="contact-links" aria-label="Contact and academic profiles">
           <li class="email-address">yuandai [at] xtu.edu.cn</li>
@@ -557,69 +567,86 @@ dt {
         <h2 id="publications-heading">Selected Publications</h2>
         <a href="https://scholar.google.com/citations?user=ei2aROYAAAAJ&amp;hl=en">Full list on Google Scholar</a>
       </div>
-      <ol class="publication-list">
-        <li id="paper-cusa">
-          <div class="paper-year">2026</div>
-          <article>
-            <h3><a href="https://doi.org/10.1016/j.cacaie.2026.100276">Severity rating as measurement: calibrated uncertainty-aware assessment of pavement crack width from segmentation masks</a></h3>
-            <p class="authors"><strong>Yuan Dai</strong>, Jiangnan Zhu, Wei Zhou, Tingwei Zhang, Junxin Zeng, and Kejun Long</p>
-            <p class="venue">Computer-Aided Civil and Infrastructure Engineering</p>
-            <p>Calibrates crack severity estimates and identifies uncertain cases for human review.</p>
-          </article>
-        </li>
-        <li id="paper-duex">
-          <div class="paper-year">2026</div>
-          <article>
-            <h3><a href="https://doi.org/10.1016/j.cacaie.2026.100201">DuEx-Crack: A reliability-aware dual-expert framework for cross-domain crack segmentation</a></h3>
-            <p class="authors"><strong>Yuan Dai</strong>, Wei Zhou, Tingwei Zhang, Zuen Zheng, Yong Zhu, and Kejun Long</p>
-            <p class="venue">Computer-Aided Civil and Infrastructure Engineering</p>
-            <p>Uses the frequency of empty masks to guide how two segmentation models combine their predictions on a new dataset.</p>
-          </article>
-        </li>
-        <li id="paper-s2det">
-          <div class="paper-year">2026</div>
-          <article>
-            <h3><a href="https://doi.org/10.1109/TAES.2026.3742304">S²Det: A Dual Scale-Aware Detector for Small UAV Targets</a></h3>
-            <p class="authors"><strong>Yuan Dai</strong>, Wei Zhou, Tingwei Zhang, Wei Xie, and Kejun Long</p>
-            <p class="venue">IEEE Transactions on Aerospace and Electronic Systems</p>
-            <p>Improves small UAV detection through scale-aware feature fusion and query design. <a href="https://github.com/DarkyMay/S2Det">Code</a></p>
-          </article>
-        </li>
-        <li id="paper-seaf">
-          <div class="paper-year">2025</div>
-          <article>
-            <h3><a href="https://doi.org/10.1111/mice.70154">A semantic-enhanced transformer with adaptive fusion for road damage detection</a></h3>
-            <p class="authors"><strong>Yuan Dai</strong>, Tingwei Zhang, Wei Zhou, Kaixiang Kuang, Kejun Long, Xinhu Lu, and Shaofei Wang</p>
-            <p class="venue">Computer-Aided Civil and Infrastructure Engineering</p>
-            <p>Introduces SEAF-DETR for detecting pavement damage across a range of shapes and scales.</p>
-          </article>
-        </li>
-        <li id="paper-memformer">
-          <div class="paper-year">2024</div>
-          <article>
-            <h3><a href="https://doi.org/10.1016/j.eswa.2023.121509">MemFormer: A memory based unified model for anomaly detection on metro railway tracks</a></h3>
-            <p class="authors">Ruikang Liu, Weiming Liu, Mengfei Duan, Wei Xie, <strong>Yuan Dai</strong>, and Xianzhe Liao</p>
-            <p class="venue">Expert Systems with Applications</p>
-          </article>
-        </li>
-        <li id="paper-real-time-detection">
-          <div class="paper-year">2023</div>
-          <article>
-            <h3><a href="https://ieeexplore.ieee.org/abstract/document/9887889/">Making You Only Look Once Faster: Toward Real-Time Intelligent Transportation Detection</a></h3>
-            <p class="authors"><strong>Yuan Dai</strong>, Weiming Liu, Wei Xie, Ruikang Liu, Zhongxing Zheng, Kejun Long, Liang Wang, Liang Mao, Qisheng Qiu, and Guangzheng Ling</p>
-            <p class="venue">IEEE Intelligent Transportation Systems Magazine</p>
-            <p>First published online <time datetime="2022-09-12">September 12, 2022</time>.</p>
-          </article>
-        </li>
-        <li id="paper-yolo">
-          <div class="paper-year">2022</div>
-          <article>
-            <h3><a href="https://doi.org/10.1109/TIM.2022.3219468">YOLO-Former: Marrying YOLO and Transformer for Foreign Object Detection</a></h3>
-            <p class="authors"><strong>Yuan Dai</strong>, Weiming Liu, Heng Wang, et al.</p>
-            <p class="venue">IEEE Transactions on Instrumentation and Measurement</p>
-          </article>
-        </li>
-      </ol>
+      <div class="publication-list">
+        <section class="publication-group" aria-labelledby="papers-2026">
+          <h3 class="paper-year" id="papers-2026">2026</h3>
+          <ul class="publication-entries">
+            <li id="paper-cusa">
+              <article>
+                <h4><a href="https://doi.org/10.1016/j.cacaie.2026.100276">Severity rating as measurement: calibrated uncertainty-aware assessment of pavement crack width from segmentation masks</a></h4>
+                <p class="authors"><strong>Yuan Dai</strong>, Jiangnan Zhu, Wei Zhou, Tingwei Zhang, Junxin Zeng, and Kejun Long</p>
+                <p class="venue">Computer-Aided Civil and Infrastructure Engineering</p>
+                <p>Calibrates crack severity estimates and identifies uncertain cases for human review.</p>
+              </article>
+            </li>
+            <li id="paper-duex">
+              <article>
+                <h4><a href="https://doi.org/10.1016/j.cacaie.2026.100201">DuEx-Crack: A reliability-aware dual-expert framework for cross-domain crack segmentation</a></h4>
+                <p class="authors"><strong>Yuan Dai</strong>, Wei Zhou, Tingwei Zhang, Zuen Zheng, Yong Zhu, and Kejun Long</p>
+                <p class="venue">Computer-Aided Civil and Infrastructure Engineering</p>
+                <p>Uses the frequency of empty masks to guide how two segmentation models combine their predictions on a new dataset.</p>
+              </article>
+            </li>
+            <li id="paper-s2det">
+              <article>
+                <h4><a href="https://doi.org/10.1109/TAES.2026.3742304">S²Det: A Dual Scale-Aware Detector for Small UAV Targets</a></h4>
+                <p class="authors"><strong>Yuan Dai</strong>, Wei Zhou, Tingwei Zhang, Wei Xie, and Kejun Long</p>
+                <p class="venue">IEEE Transactions on Aerospace and Electronic Systems</p>
+                <p>Improves small UAV detection through scale-aware feature fusion and query design. <a href="https://github.com/DarkyMay/S2Det">Code</a></p>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="publication-group" aria-labelledby="papers-2025">
+          <h3 class="paper-year" id="papers-2025">2025</h3>
+          <ul class="publication-entries">
+            <li id="paper-seaf">
+              <article>
+                <h4><a href="https://doi.org/10.1111/mice.70154">A semantic-enhanced transformer with adaptive fusion for road damage detection</a></h4>
+                <p class="authors"><strong>Yuan Dai</strong>, Tingwei Zhang, Wei Zhou, Kaixiang Kuang, Kejun Long, Xinhu Lu, and Shaofei Wang</p>
+                <p class="venue">Computer-Aided Civil and Infrastructure Engineering</p>
+                <p>Introduces SEAF-DETR for detecting pavement damage across a range of shapes and scales.</p>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="publication-group" aria-labelledby="papers-2024">
+          <h3 class="paper-year" id="papers-2024">2024</h3>
+          <ul class="publication-entries">
+            <li id="paper-memformer">
+              <article>
+                <h4><a href="https://doi.org/10.1016/j.eswa.2023.121509">MemFormer: A memory based unified model for anomaly detection on metro railway tracks</a></h4>
+                <p class="authors">Ruikang Liu, Weiming Liu, Mengfei Duan, Wei Xie, <strong>Yuan Dai</strong>, and Xianzhe Liao</p>
+                <p class="venue">Expert Systems with Applications</p>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="publication-group" aria-labelledby="papers-2023">
+          <h3 class="paper-year" id="papers-2023">2023</h3>
+          <ul class="publication-entries">
+            <li id="paper-real-time-detection">
+              <article>
+                <h4><a href="https://ieeexplore.ieee.org/abstract/document/9887889/">Making You Only Look Once Faster: Toward Real-Time Intelligent Transportation Detection</a></h4>
+                <p class="authors"><strong>Yuan Dai</strong>, Weiming Liu, Wei Xie, Ruikang Liu, Zhongxing Zheng, Kejun Long, Liang Wang, Liang Mao, Qisheng Qiu, and Guangzheng Ling</p>
+                <p class="venue">IEEE Intelligent Transportation Systems Magazine</p>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="publication-group" aria-labelledby="papers-2022">
+          <h3 class="paper-year" id="papers-2022">2022</h3>
+          <ul class="publication-entries">
+            <li id="paper-yolo">
+              <article>
+                <h4><a href="https://doi.org/10.1109/TIM.2022.3219468">YOLO-Former: Marrying YOLO and Transformer for Foreign Object Detection</a></h4>
+                <p class="authors"><strong>Yuan Dai</strong>, Weiming Liu, Heng Wang, et al.</p>
+                <p class="venue">IEEE Transactions on Instrumentation and Measurement</p>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </div>
     </section>
 
     <section class="section student-roster" id="student-roster" aria-labelledby="student-roster-heading">
@@ -685,16 +712,24 @@ dt {
           <p class="justified-copy">I welcome inquiries from prospective master’s students interested in computer vision, deep learning, and intelligent transportation. Please email <span class="email-address">yuandai [at] xtu.edu.cn</span> with a CV and a brief note about the research you would like to pursue.</p>
         </section>
 
-        <section class="section" id="service" aria-labelledby="service-heading">
-          <h2 id="service-heading">Honors &amp; Service</h2>
+        <section class="section" id="honors" aria-labelledby="honors-heading">
+          <h2 id="honors-heading">Honors</h2>
           <ul class="detail-list">
             <li><strong>Emerging Star in Transportation</strong><span>Selected for the 2026 program <i lang="zh-CN">（交通运输前沿交通新星）</i></span></li>
             <li><strong>Best Paper Award</strong><span>16th China National Conference on Computational Linguistics · 2017</span></li>
-            <li><strong>Young Editorial Board Member</strong><span>Digital Transportation and Safety</span></li>
           </ul>
         </section>
       </div>
     </div>
+    <section class="section" id="service" aria-labelledby="service-heading">
+      <h2 id="service-heading">Professional Service</h2>
+      <ul class="detail-list">
+        <li><strong>Editorial Board</strong><span>Young Editorial Board Member, <i>Digital Transportation and Safety</i></span></li>
+        <li><strong>Journal Reviewer</strong><span><i>IEEE Transactions on Intelligent Transportation Systems</i>, <i>IEEE Transactions on Industrial Informatics</i>, <i>Automation in Construction</i>, and <i>Transportation Research Record</i></span></li>
+        <li><strong>Conference Reviewer</strong><span>ACL, AAAI, and the Transportation Research Board (TRB) Annual Meeting</span></li>
+        <li><strong>Professional Memberships</strong><span>China Highway &amp; Transportation Society (CHTS), China Computer Federation (CCF), China Society of Image and Graphics (CSIG), and IEEE</span></li>
+      </ul>
+    </section>
   </main>
 
   <footer class="container site-footer">
