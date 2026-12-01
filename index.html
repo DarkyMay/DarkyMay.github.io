@@ -174,6 +174,15 @@ h1 span {
   max-width: 60ch;
 }
 
+.justified-copy {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.email-address {
+  white-space: nowrap;
+}
+
 .contact-links {
   flex-wrap: wrap;
   gap: .4rem 1.25rem;
@@ -446,9 +455,9 @@ dt {
         <p class="affiliation">Xiangtan University</p>
         <h1 id="profile-name">Yuan Dai <span lang="zh-CN">戴愿</span></h1>
         <p class="position">Lecturer and Master’s Supervisor<br>School of Computer Science</p>
-        <p class="intro">I work on <strong>reliable visual perception for intelligent transportation</strong>. My research asks how vision systems can detect road hazards and infrastructure damage in challenging conditions, assess the reliability of their predictions, and flag uncertain cases for review.</p>
+        <p class="intro justified-copy">I work on <strong>reliable visual perception for intelligent transportation</strong>. My research asks how vision systems can detect road hazards and infrastructure damage in challenging conditions, assess the reliability of their predictions, and flag uncertain cases for review.</p>
         <ul class="contact-links" aria-label="Contact and academic profiles">
-          <li><a href="mailto:yuandai@xtu.edu.cn">Email</a></li>
+          <li class="email-address">yuandai [at] xtu.edu.cn</li>
           <li><a href="https://scholar.google.com/citations?user=ei2aROYAAAAJ&amp;hl=en">Google Scholar</a></li>
           <li><a href="https://github.com/DarkyMay">GitHub</a></li>
         </ul>
@@ -461,7 +470,7 @@ dt {
     <section class="section biography" id="biography" aria-labelledby="biography-heading">
       <h2 id="biography-heading">Biography</h2>
       <div class="overview">
-        <p>I joined Xiangtan University in 2023 after completing my Ph.D. at South China University of Technology. My early research used computer vision to detect hazards in metro systems. My recent work extends to road inspection, including how to measure pavement cracks and quantify uncertainty in their severity ratings.</p>
+        <p class="justified-copy">I joined Xiangtan University in 2023 after completing my Ph.D. at South China University of Technology. My early research used computer vision to detect hazards in metro systems. My recent work extends to road inspection, including how to measure pavement cracks and quantify uncertainty in their severity ratings.</p>
         <div>
           <h3>Education &amp; Appointments</h3>
           <ol class="bio-history">
@@ -600,7 +609,7 @@ dt {
       <div>
         <section class="section" id="students" aria-labelledby="students-heading">
           <h2 id="students-heading">Prospective Students</h2>
-          <p>I welcome inquiries from prospective master’s students interested in computer vision, deep learning, and intelligent transportation. Please <a href="mailto:yuandai@xtu.edu.cn">email me</a> with a CV and a brief note about the research you would like to pursue.</p>
+          <p class="justified-copy">I welcome inquiries from prospective master’s students interested in computer vision, deep learning, and intelligent transportation. Please email <span class="email-address">yuandai [at] xtu.edu.cn</span> with a CV and a brief note about the research you would like to pursue.</p>
         </section>
 
         <section class="section" id="service" aria-labelledby="service-heading">
