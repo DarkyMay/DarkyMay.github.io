@@ -405,6 +405,19 @@ dt {
   font-size: .88rem;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.1rem;
+}
+
+.page-view-count {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
 @media (max-width: 44rem) {
   .container {
     width: calc(100% - 2rem);
@@ -720,8 +733,8 @@ dt {
       <h2 id="service-heading">Professional Service</h2>
       <ul class="detail-list">
         <li><strong>Editorial Board</strong><span>Young Editorial Board Member, <i>Digital Transportation and Safety</i></span></li>
-        <li><strong>Journal Reviewer</strong><span><i>IEEE Transactions on Intelligent Transportation Systems</i>, <i>IEEE Transactions on Industrial Informatics</i>, <i>Automation in Construction</i>, and <i>Transportation Research Record</i></span></li>
-        <li><strong>Conference Reviewer</strong><span>ACL, AAAI, and the Transportation Research Board (TRB) Annual Meeting</span></li>
+        <li><strong>Journal Reviewer</strong><span><i>Advanced Engineering Informatics</i>, <i>Applied Intelligence</i>, <i>Automation in Construction</i>, <i>Engineering Applications of Artificial Intelligence</i>, <i>Expert Systems with Applications</i>, <i>IEEE Transactions on Aerospace and Electronic Systems</i>, <i>IEEE Transactions on Emerging Topics in Computational Intelligence</i>, <i>IEEE Transactions on Industrial Informatics</i>, <i>IEEE Transactions on Instrumentation and Measurement</i>, <i>IEEE Transactions on Intelligent Transportation Systems</i>, <i>IET Image Processing</i>, <i>International Journal of Pavement Research and Technology</i>, <i>Signal, Image and Video Processing</i>, and <i>Transportation Research Record</i></span></li>
+        <li><strong>Conference Reviewer</strong><span>Annual Meeting of the Association for Computational Linguistics, Conference on Artificial Intelligence of the Association for the Advancement of Artificial Intelligence, IEEE International Conference on Acoustics, Speech, and Signal Processing, IEEE International Conference on Multimedia and Expo, and Transportation Research Board Annual Meeting</span></li>
         <li><strong>Professional Memberships</strong><span>China Highway &amp; Transportation Society (CHTS), China Computer Federation (CCF), China Society of Image and Graphics (CSIG), Hunan Society of Transportation Engineering (HSTE), and IEEE</span></li>
       </ul>
     </section>
@@ -729,7 +742,10 @@ dt {
 
   <footer class="container site-footer">
     <p>Yuan Dai · Xiangtan University</p>
-    <a href="#top">Back to top</a>
+    <div class="footer-links">
+      <img class="page-view-count" src="https://hits.sh/darkymay.github.io.svg?view=total&amp;style=flat-square&amp;label=Page%20views&amp;color=205b59&amp;labelColor=505d66" alt="Page views" height="20" referrerpolicy="no-referrer">
+      <a href="#top">Back to top</a>
+    </div>
   </footer>
 </body>
 </html>
